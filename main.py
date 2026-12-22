@@ -1,4 +1,8 @@
-"""Write the one-sentence excuse to /output/entry.txt."""
+"""Write the one-sentence excuse to /output/entry.txt.
+
+Gate: UTF-8 text of 1 to 240 characters, not only white space.
+The entry below is 135 characters, one sentence, no trailing newline.
+"""
 
 import os
 
