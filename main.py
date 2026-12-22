@@ -2,6 +2,8 @@
 
 Gate: UTF-8 text of 1 to 240 characters, not only white space.
 The entry below is 135 characters, one sentence, no trailing newline.
+Verified locally 2026-12-22 by simulating /output in a temp dir
+(135 chars/bytes, gate pass); main() now asserts the gate at runtime.
 """
 
 import os
@@ -14,6 +16,7 @@ ENTRY = (
 
 
 def main() -> None:
+    assert 1 <= len(ENTRY) <= 240 and ENTRY.strip(), "entry violates gate"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as fh:
